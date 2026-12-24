@@ -5,6 +5,9 @@ import { dirname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { unzipSync } from "fflate";
 
+// Bezoekersteller van Vercel, zodat ook de studieapps meetellen.
+const teller = '<script defer src="/_vercel/insights/script.js"></script>\n</head>';
+
 const hoofdmap = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 for (const zip of readdirSync(join(hoofdmap, "apps")).filter((f) => f.endsWith(".zip"))) {
@@ -19,7 +22,7 @@ for (const zip of readdirSync(join(hoofdmap, "apps")).filter((f) => f.endsWith("
     const pad = join(doel, naam);
     if (!pad.startsWith(doel + sep)) throw new Error(`apps/${zip}: ongeldig pad ${naam}`);
     mkdirSync(dirname(pad), { recursive: true });
-    writeFileSync(pad, inhoud);
+    writeFileSync(pad, naam === "index.html" ? new TextDecoder().decode(inhoud).replace("</head>", () => teller) : inhoud);
     aantal++;
   }
   console.log(`/${app}/  ${aantal} bestanden`);
