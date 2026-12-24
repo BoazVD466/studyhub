@@ -78,16 +78,14 @@ export const vakken: Vak[] = [
     verborgen: false,
   },
   {
-    // Staat klaar, maar is nog verborgen. Deze link gaat nog naar claude.ai:
-    // zet de app eerst als ZIP in de map "apps" voor je ze toont.
     naam: "Industriële sensoren",
-    beschrijving: "Bereid je voor op het examen over industriële sensoren en aansturing.",
+    beschrijving: "Leer hoe elke sensor werkt met flashcards en figuren, en test jezelf met open vragen en een proefexamen.",
     inhoud: "Over hoe sensoren meten: debiet, kracht, druk, temperatuur, licht, positie en niveau. Ook signaalverwerking, ontstoring, intelligente sensoren en beeldherkenning komen aan bod.",
     jaar: 2,
     semester: 1,
     icoon: "sensor",
-    modules: ["Theorie", "Oefenvragen"],
-    url: "https://claude.ai/artifact/C8ZcDvbLLh68THBcXPTsJ3",
-    verborgen: true,
+    modules: ["Flashcards", "Open vragen", "Examenmodus"],
+    url: "/sensoren/",
+    verborgen: false,
   },
 ];

@@ -1,5 +1,6 @@
 import type { Vak } from "../vakken";
 import { anker } from "../hulp";
+import type { Stand } from "../voortgang";
 
 /* De boekenstapel groeit vanzelf mee met de vakken (hoogstens 6 boeken). */
 const boeken = [
@@ -64,7 +65,11 @@ function Bureau({ vakken }: { vakken: Vak[] }) {
   );
 }
 
-export function Intro({ vakken }: { vakken: Vak[] }) {
+export function Intro({ vakken, voortgang }: { vakken: Vak[]; voortgang: Record<string, Stand> }) {
+  // Het vak waar deze bezoeker het laatst aan werkte.
+  const laatst = vakken
+    .filter((vak) => voortgang[vak.url]?.laatst)
+    .sort((a, b) => voortgang[b.url].laatst - voortgang[a.url].laatst)[0];
   return (
     <section id="home" className="band scroll-mt-20 overflow-x-clip bg-nacht text-white">
       <div className="mx-auto grid max-w-[1240px] items-center gap-x-12 gap-y-6 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:pt-12">
@@ -75,12 +80,22 @@ export function Intro({ vakken }: { vakken: Vak[] }) {
           <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-[#d0dcf0]">
             Een centrale plek om te leren, te oefenen en je voor te bereiden op examens.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="#vakken"
-            className="mt-8 inline-flex min-h-12 items-center rounded-lg bg-white px-6 font-semibold text-[#15294d] no-underline transition-colors hover:bg-[#d3e0f3]"
+            className="inline-flex min-h-12 items-center rounded-lg bg-white px-6 font-semibold text-[#15294d] no-underline transition-colors hover:bg-[#d3e0f3]"
           >
             Bekijk alle vakken
           </a>
+          {laatst && (
+            <a
+              href={laatst.url}
+              className="inline-flex min-h-12 items-center rounded-lg border border-white/35 px-6 py-2.5 leading-snug font-semibold text-white no-underline transition-colors hover:bg-white/10"
+            >
+              Verder met {laatst.naam}
+            </a>
+          )}
+          </div>
         </div>
         <Bureau vakken={vakken} />
       </div>

@@ -38,6 +38,12 @@ Elke studieapp blijft een losse app en zit als ZIP in de map **`apps`**. Pak die
 De apps zijn kopieën van de Claude Artifacts. Pas je een Artifact aan, dan verandert de website niet vanzelf mee.
 Open antwoorden verbeter je hier zelf met het modelantwoord. De voortgang wordt per browser bewaard.
 
+## Voortgang op de startpagina
+
+Elke studieapp schrijft haar percentage in de browser van de bezoeker (localStorage `studyhub-voortgang`, onder de naam van de app).
+De startpagina leest dat en toont het op de kaart. Er is geen account of database: op een ander toestel begint de voortgang opnieuw.
+Een app die dit niet doet, toont "Nog niet begonnen".
+
 ## Online zetten met Vercel
 
 1. Pak de ZIP uit. Maak op github.com een nieuwe repository en upload de uitgepakte bestanden (niet de ZIP zelf, en zonder `node_modules`).
@@ -46,6 +52,10 @@ Open antwoorden verbeter je hier zelf met het modelantwoord. De voortgang wordt 
 
 Daarna kan je `src/vakken.ts` gewoon op github.com bewerken. Na elke wijziging zet Vercel de nieuwe versie online.
 Zit er een tikfout in het bestand, dan mislukt de build en blijft de vorige versie online.
+
+## Bezoekers bekijken
+
+Zet in Vercel **Analytics** aan voor dit project. De site en elke studieapp tellen dan mee.
 
 ## Lokaal bekijken
 
