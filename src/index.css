@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Kleuren van de website. Pas ze hier aan en alles volgt mee. */
+:root {
+  color-scheme: light;
+  --c-nacht: #15294d;      /* donkerblauw: bovenaan en onderaan */
+  --c-grond: #f3f4f6;      /* lichtgrijs: achter de kaarten */
+  --c-vlak: #ffffff;       /* wit: kaarten en Over StudyHub */
+  --c-inkt: #15233c;       /* tekst */
+  --c-zacht: #4f5c73;      /* rustigere tekst */
+  --c-lijn: #dde1e8;
+  --c-tint: #e3ebf7;       /* achter de tekeningen */
+  --c-vulling: #a9c3e8;    /* vlakken in de tekeningen */
+  --c-knop: #1f4585;
+  --c-knop-tekst: #ffffff;
+  --c-accent: #ff7a5c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --c-nacht: #11213f; --c-grond: #0c1526; --c-vlak: #15213a; --c-inkt: #eaf0fa; --c-zacht: #aebbd1;
+    --c-lijn: #28375a; --c-tint: #1d2f54; --c-vulling: #3f649f; --c-knop: #a9c6f1; --c-knop-tekst: #0f1d38;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-nacht: #11213f; --c-grond: #0c1526; --c-vlak: #15213a; --c-inkt: #eaf0fa; --c-zacht: #aebbd1;
+  --c-lijn: #28375a; --c-tint: #1d2f54; --c-vulling: #3f649f; --c-knop: #a9c6f1; --c-knop-tekst: #0f1d38;
+}
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-nacht: var(--c-nacht);
+  --color-grond: var(--c-grond);
+  --color-vlak: var(--c-vlak);
+  --color-inkt: var(--c-inkt);
+  --color-zacht: var(--c-zacht);
+  --color-lijn: var(--c-lijn);
+  --color-tint: var(--c-tint);
+  --color-vulling: var(--c-vulling);
+  --color-knop: var(--c-knop);
+  --color-knop-tekst: var(--c-knop-tekst);
+  --color-accent: var(--c-accent);
+}
+
+@layer base {
+  html { scroll-padding-top: 72px; }
+  body { @apply m-0 bg-grond font-sans text-base text-inkt antialiased; overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility band {
+  padding-inline: max(5vw, 16px);
+}
