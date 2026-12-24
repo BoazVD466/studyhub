@@ -3,29 +3,17 @@
 /* Kleuren van de website. Pas ze hier aan en alles volgt mee. */
 :root {
   color-scheme: light;
-  --c-nacht: #15294d;      /* donkerblauw: bovenaan en onderaan */
-  --c-grond: #f3f4f6;      /* lichtgrijs: achter de kaarten */
-  --c-vlak: #ffffff;       /* wit: kaarten en Over StudyHub */
+  --c-nacht: #15294d;      /* donkerblauw: balk bovenaan en onderaan */
+  --c-grond: #f8f6f1;      /* gebroken wit: achter de kaarten */
+  --c-vlak: #ffffff;       /* kaarten en Over StudyHub */
   --c-inkt: #15233c;       /* tekst */
-  --c-zacht: #4f5c73;      /* rustigere tekst */
-  --c-lijn: #dde1e8;
-  --c-tint: #e3ebf7;       /* achter de tekeningen */
+  --c-zacht: #525e76;      /* rustigere tekst */
+  --c-lijn: #e6dfd1;
+  --c-tint: #e4ecf8;       /* lichtblauw: achter de tekeningen */
   --c-vulling: #a9c3e8;    /* vlakken in de tekeningen */
   --c-knop: #1f4585;
   --c-knop-tekst: #ffffff;
   --c-accent: #ff7a5c;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --c-nacht: #11213f; --c-grond: #0c1526; --c-vlak: #15213a; --c-inkt: #eaf0fa; --c-zacht: #aebbd1;
-    --c-lijn: #28375a; --c-tint: #1d2f54; --c-vulling: #3f649f; --c-knop: #a9c6f1; --c-knop-tekst: #0f1d38;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --c-nacht: #11213f; --c-grond: #0c1526; --c-vlak: #15213a; --c-inkt: #eaf0fa; --c-zacht: #aebbd1;
-  --c-lijn: #28375a; --c-tint: #1d2f54; --c-vulling: #3f649f; --c-knop: #a9c6f1; --c-knop-tekst: #0f1d38;
 }
 
 @theme inline {

@@ -4,11 +4,11 @@ import type { Stand } from "../voortgang";
 
 /* De boekenstapel groeit vanzelf mee met de vakken (hoogstens 6 boeken). */
 const boeken = [
-  { bg: "#f5f7fb", tekst: "#15294d", band: "#ff7a5c", breedte: 80, links: 9 },
+  { bg: "#ffffff", tekst: "#15294d", band: "#ff7a5c", breedte: 80, links: 9 },
   { bg: "#8fb3e2", tekst: "#10203f", band: "#f5f7fb", breedte: 91, links: 3 },
   { bg: "#3c67a8", tekst: "#ffffff", band: "#8fb3e2", breedte: 84, links: 12 },
   { bg: "#d3e0f3", tekst: "#15294d", band: "#3c67a8", breedte: 100, links: 0 },
-  { bg: "#6e97cf", tekst: "#0d1b36", band: "#f5f7fb", breedte: 88, links: 7 },
+  { bg: "#6e97cf", tekst: "#0d1b36", band: "#ffffff", breedte: 88, links: 7 },
   { bg: "#f5f7fb", tekst: "#15294d", band: "#6e97cf", breedte: 96, links: 2 },
 ];
 
