@@ -15,7 +15,7 @@ Alles staat in **`src/vakken.ts`**. Kopieer een blok en pas het aan:
   semester: 1,
   icoon: "schakeling",
   modules: ["Theorie", "Oefeningen"],
-  url: "https://claude.ai/artifact/...",
+  url: "/elektronica/",
   verborgen: false,
 },
 ```
@@ -23,11 +23,20 @@ Alles staat in **`src/vakken.ts`**. Kopieer een blok en pas het aan:
 - De kaart en het boek op de startpagina verschijnen vanzelf (de stapel toont de eerste 6 vakken).
 - `inhoud`, `jaar` en `semester` verschijnen bij Over StudyHub. Je mag ze weglaten.
 - `url: ""` toont "Binnenkort beschikbaar" in plaats van de knop.
-- Studieapps openen in hetzelfde tabblad. Als Claude Artifact toont StudyHub ze in de eigen pagina, met een knop terug. Op Vercel gaat de bezoeker naar de link van de app en keert terug met de terugknop.
+- `url` is het adres van de studieapp op deze website. Een gewone link (`https://...`) mag ook.
 - `verborgen: true` haalt het vak tijdelijk van de website.
 - Iconen: `pv-diagram`, `balk`, `chip`, `regelkaart`, `sensor`, `motor`, `schakeling`, `tandwiel`, `code`, `boek`, `formule`, `kolf`.
 
-Let op: zet elke Artifact eerst op openbaar via **Share**. Anders kunnen je vrienden de link niet openen.
+## De studieapps
+
+Elke studieapp blijft een losse app en zit als ZIP in de map **`apps`**. Pak die niet uit: dat gebeurt vanzelf bij het bouwen.
+
+- `apps/sterkteleer.zip` komt online op `/sterkteleer/`.
+- Een app bijwerken: vervang haar ZIP door een nieuwe met dezelfde naam.
+- Een app toevoegen: zet een ZIP in `apps` met `index.html` rechtstreeks erin, en voeg het vak toe in `src/vakken.ts`.
+
+De apps zijn kopieën van de Claude Artifacts. Pas je een Artifact aan, dan verandert de website niet vanzelf mee.
+Open antwoorden verbeter je hier zelf met het modelantwoord. De voortgang wordt per browser bewaard.
 
 ## Online zetten met Vercel
 

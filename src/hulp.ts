@@ -8,11 +8,8 @@ export const anker = (naam: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/** Adres van een studieapp binnen StudyHub, bv. "#app-sterkteleer". */
-export const appAnker = (naam: string) => anker(naam).replace(/^vak-/, "app-");
-
-/** Vergeten https:// wordt vanzelf aangevuld. Een lege link blijft leeg. */
+/** Een pad op deze website ("/sterkteleer/") blijft zoals het is. Bij een andere link wordt een vergeten https:// aangevuld. */
 export const link = (url: string) => {
   const u = url.trim();
-  return !u || /^https?:\/\//i.test(u) ? u : "https://" + u;
+  return !u || /^(https?:\/\/|\/)/i.test(u) ? u : "https://" + u;
 };

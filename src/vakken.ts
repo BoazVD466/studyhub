@@ -5,7 +5,9 @@ import type { IcoonNaam } from "./components/Tekening";
    Dit is het enige bestand dat je moet aanpassen.
 
    Nieuw vak?      Kopieer een blok van { tot en met }, en pas het aan.
-   Link wijzigen?  Plak de link van je Artifact tussen de "" bij url.
+   Studieapp?      De apps zitten als ZIP in de map "apps" (niet uitpakken).
+                   apps/sterkteleer.zip  ->  url: "/sterkteleer/"
+                   Een gewone link (https://...) mag ook.
    Geen link?      Laat url leeg (""): de kaart toont dan "Binnenkort".
    Verbergen?      Zet verborgen: true. Terug tonen: false.
    Over StudyHub?  inhoud, jaar en semester verschijnen daar per vak.
@@ -39,7 +41,7 @@ export const vakken: Vak[] = [
     semester: 1,
     icoon: "pv-diagram",
     modules: ["Theorie", "Diagrammen en schema's", "Formules", "Oefeningen"],
-    url: "https://claude.ai/artifact/54tDnMpwXEpcDtK85ien5h",
+    url: "/thermodynamica/",
     verborgen: false,
   },
   {
@@ -50,7 +52,7 @@ export const vakken: Vak[] = [
     semester: 1,
     icoon: "balk",
     modules: ["Theorievragen", "Formules", "Vraagstukken", "Examentraining"],
-    url: "https://claude.ai/artifact/LfZKEtnixSG5XUKGvpU1bj",
+    url: "/sterkteleer/",
     verborgen: false,
   },
   {
@@ -61,7 +63,7 @@ export const vakken: Vak[] = [
     semester: 1,
     icoon: "chip",
     modules: ["Flashcards", "Open theorievragen", "Codevragen", "Zelftoetsen"],
-    url: "https://claude.ai/artifact/Lsu2ZR8MKqshuuh1jVKaHk",
+    url: "/microcontrollers/",
     verborgen: false,
   },
   {
@@ -72,11 +74,12 @@ export const vakken: Vak[] = [
     semester: 1,
     icoon: "regelkaart",
     modules: ["Begrippen", "Meerkeuzevragen", "Open vragen"],
-    url: "https://claude.ai/artifact/KicqyfGnpa8umm4xdNvQhJ",
+    url: "/kwaliteitszorg/",
     verborgen: false,
   },
   {
-    // Staat klaar, maar is nog verborgen. Zet verborgen op false om te tonen.
+    // Staat klaar, maar is nog verborgen. Deze link gaat nog naar claude.ai:
+    // zet de app eerst als ZIP in de map "apps" voor je ze toont.
     naam: "Industriële sensoren",
     beschrijving: "Bereid je voor op het examen over industriële sensoren en aansturing.",
     inhoud: "Over hoe sensoren meten: debiet, kracht, druk, temperatuur, licht, positie en niveau. Ook signaalverwerking, ontstoring, intelligente sensoren en beeldherkenning komen aan bod.",

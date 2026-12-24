@@ -1,8 +1,8 @@
 import type { Vak } from "../vakken";
-import { anker, appAnker, link } from "../hulp";
+import { anker, link } from "../hulp";
 import { Tekening } from "./Tekening";
 
-export function VakKaart({ vak, inEenTab }: { vak: Vak; inEenTab: boolean }) {
+export function VakKaart({ vak }: { vak: Vak }) {
   const url = link(vak.url);
   return (
     <li
@@ -29,7 +29,7 @@ export function VakKaart({ vak, inEenTab }: { vak: Vak; inEenTab: boolean }) {
         <div className="mt-auto">
           {url ? (
             <a
-              href={inEenTab ? "#" + appAnker(vak.naam) : url}
+              href={url}
               aria-label={`Open studieapp ${vak.naam}`}
               className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-knop px-5 font-semibold text-knop-tekst no-underline transition-opacity after:absolute after:inset-0 hover:opacity-90"
             >

@@ -1,39 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Header } from "./components/Header";
 import { Intro } from "./components/Intro";
 import { VakKaart } from "./components/VakKaart";
 import { Over } from "./components/Over";
 import { Logo } from "./components/Logo";
-import { Speler, kanInsluiten } from "./components/Speler";
-import { appAnker, link } from "./hulp";
 import { vakken } from "./vakken";
 
 const zichtbaar = vakken.filter((vak) => !vak.verborgen);
 
-function useHash() {
-  const [hash, setHash] = useState(location.hash);
-  useEffect(() => {
-    const volg = () => setHash(location.hash);
-    addEventListener("hashchange", volg);
-    return () => removeEventListener("hashchange", volg);
-  }, []);
-  return hash;
-}
-
 export default function App() {
-  const hash = useHash();
-  const inEenTab = kanInsluiten();
-  const open = inEenTab
-    ? zichtbaar.find((vak) => link(vak.url) && hash === "#" + appAnker(vak.naam))
-    : undefined;
-
-  // Na het sluiten van een studieapp: terug naar de kaart waar je was.
+  // Komt iemand binnen op bv. /#vakken, ga dan meteen naar dat stuk.
   useEffect(() => {
-    if (open) scrollTo({ top: 0, behavior: "instant" });
-    else if (hash.length > 1) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
-  }, [open]);
-
-  if (open) return <Speler vak={open} />;
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   return (
     <>
@@ -45,13 +24,11 @@ export default function App() {
           <div className="mx-auto max-w-[1240px]">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Kies je vak</h2>
             <p className="mt-3 max-w-[62ch] text-zacht">
-              {inEenTab
-                ? "De studieapp opent hier in hetzelfde tabblad. Met de knop StudyHub bovenaan kom je terug bij je vakken."
-                : "De studieapp opent in hetzelfde tabblad. Met de terugknop van je browser kom je terug bij je vakken."}
+              Met de knop “Terug naar StudyHub” bovenaan elke studieapp kom je altijd weer hier.
             </p>
             <ul className="mt-9 grid list-none gap-6 p-0 lg:grid-cols-2">
               {zichtbaar.map((vak) => (
-                <VakKaart key={vak.naam} vak={vak} inEenTab={inEenTab} />
+                <VakKaart key={vak.naam} vak={vak} />
               ))}
             </ul>
           </div>
