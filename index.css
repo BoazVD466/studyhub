@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Kleuren van de website. Pas ze hier aan en alles volgt mee. */
+:root {
+  color-scheme: light;
+  --c-nacht: #15294d;      /* donkerblauw: balk bovenaan en onderaan */
+  --c-grond: #f8f6f1;      /* gebroken wit: achter de kaarten */
+  --c-vlak: #ffffff;       /* kaarten en Over StudyHub */
+  --c-inkt: #15233c;       /* tekst */
+  --c-zacht: #525e76;      /* rustigere tekst */
+  --c-lijn: #e6dfd1;
+  --c-tint: #e4ecf8;       /* lichtblauw: achter de tekeningen */
+  --c-vulling: #a9c3e8;    /* vlakken in de tekeningen */
+  --c-knop: #1f4585;
+  --c-knop-tekst: #ffffff;
+  --c-accent: #ff7a5c;
+}
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-nacht: var(--c-nacht);
+  --color-grond: var(--c-grond);
+  --color-vlak: var(--c-vlak);
+  --color-inkt: var(--c-inkt);
+  --color-zacht: var(--c-zacht);
+  --color-lijn: var(--c-lijn);
+  --color-tint: var(--c-tint);
+  --color-vulling: var(--c-vulling);
+  --color-knop: var(--c-knop);
+  --color-knop-tekst: var(--c-knop-tekst);
+  --color-accent: var(--c-accent);
+}
+
+@layer base {
+  html { scroll-padding-top: 72px; }
+  body { @apply m-0 bg-grond font-sans text-base text-inkt antialiased; overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility band {
+  padding-inline: max(5vw, 16px);
+}
