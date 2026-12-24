@@ -5,8 +5,8 @@ import { dirname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { unzipSync } from "fflate";
 
-// Bezoekersteller van Vercel, zodat ook de studieapps meetellen.
-const teller = '<script defer src="/_vercel/insights/script.js"></script>\n</head>';
+// Icoon voor het beginscherm en de bezoekersteller van Vercel, ook in elke studieapp.
+const teller = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<script defer src="/_vercel/insights/script.js"></script>\n</head>';
 
 const hoofdmap = join(dirname(fileURLToPath(import.meta.url)), "..");
 
