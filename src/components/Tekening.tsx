@@ -79,6 +79,20 @@ const tekeningen = {
       <circle cx="80" cy="98" r="5" fill={A} stroke="none" />
     </>
   ),
+  schema: (
+    <>
+      <rect x="18" y="12" width="124" height="96" rx="4" fill={W} />
+      <path d="M92 108V94H142V104a4 4 0 0 1-4 4Z" fill={V} />
+      <path d="M30 26H130M30 82H84" strokeWidth="1.5" />
+      <path d="M52 26V38M42 38l10 18M52 56v6M52 76v6" fill="none" />
+      <rect x="40" y="62" width="24" height="14" fill={V} />
+      <path d="M84 26V38M74 38l10 18M84 56V82" fill="none" />
+      <path d="M110 26V46M110 74v8H84" fill="none" />
+      <circle cx="110" cy="60" r="14" fill={V} />
+      <path d="M100 50l20 20M120 50l-20 20" strokeWidth="2" />
+      <circle cx="52" cy="26" r="4.5" fill={A} stroke="none" /><circle cx="84" cy="26" r="4.5" fill={A} stroke="none" /><circle cx="110" cy="26" r="4.5" fill={A} stroke="none" />
+    </>
+  ),
   tandwiel: (
     <>
       {tanden.map((h) => (

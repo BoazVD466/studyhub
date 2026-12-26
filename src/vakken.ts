@@ -17,6 +17,7 @@ import type { IcoonNaam } from "./components/Tekening";
    "pv-diagram"  "balk"   "chip"        "regelkaart"
    "sensor"      "motor"  "schakeling"  "tandwiel"
    "code"        "boek"   "formule"     "kolf"
+   "schema"
    ════════════════════════════════════════════════════════════════ */
 
 export type Vak = {
@@ -108,6 +109,17 @@ export const vakken: Vak[] = [
     icoon: "motor",
     modules: ["Theorie", "Schema's", "Oefeningen", "Formules", "Examen"],
     url: "/elektriciteit/",
+    verborgen: false,
+  },
+  {
+    naam: "CAD elektriciteit",
+    beschrijving: "Leer een volledig elektrisch schema tekenen in EPLAN: kies de onderdelen, bouw de kring op en zoek de fouten.",
+    inhoud: "Over elektrische schema's tekenen met EPLAN: vermogenkring, stuurkring, veiligheidsrelais, softstarter en frequentieregelaar. Je kiest zelf de componenten en maakt het schema af met codes, kabels en een artikellijst.",
+    jaar: 2,
+    semester: 1,
+    icoon: "schema",
+    modules: ["Componenten", "Schema's opbouwen", "EPLAN", "Fouten zoeken", "Examen"],
+    url: "/cad-elektriciteit/",
     verborgen: false,
   },
 ];
